@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06101d">
+<meta name="description" content="JARVIS NOVA — a personal desktop AI assistant.">
+<title>JARVIS NOVA — Personal AI</title>
+<style>
+:root{
+  color-scheme:dark;--bg:#050b14;--panel:#0a1726;--panel2:#0d2033;
+  --line:rgba(95,190,255,.19);--cyan:#62e5ff;--blue:#368dff;
+  --mint:#68f0c2;--text:#eaf6ff;--muted:#91a9bf;--radius:18px;
+  --shadow:0 24px 80px rgba(0,0,0,.34)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;min-height:100vh;background:
+radial-gradient(ellipse at 76% 10%,rgba(24,111,190,.18),transparent 34%),
+radial-gradient(ellipse at 12% 45%,rgba(0,196,226,.08),transparent 34%),var(--bg);
+color:var(--text);font:15px/1.6 "Segoe UI",Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;
+background-image:linear-gradient(rgba(99,177,230,.09) 1px,transparent 1px),
+linear-gradient(90deg,rgba(99,177,230,.09) 1px,transparent 1px);background-size:46px 46px;
+mask-image:linear-gradient(to bottom,black,transparent 88%)}
+a{color:inherit}button,select{font:inherit}
+.wrap{width:min(1160px,90%);margin:auto;position:relative;z-index:1}
+header{height:78px;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);
+background:rgba(5,12,22,.82);backdrop-filter:blur(18px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid #53dfff88;
+border-radius:12px;color:#00121e;font-weight:900;font-size:21px;
+background:linear-gradient(145deg,#a4f5ff,#39a8ff);box-shadow:0 0 25px #168cff55}
+.brand-name{font-weight:800;letter-spacing:3px;font-size:15px}
+.brand-sub{display:block;color:#7796af;font-size:9px;letter-spacing:2px;margin-top:1px}
+.nav-right{display:flex;align-items:center;gap:18px}
+.nav-links{display:flex;gap:22px}
+.nav-links a{text-decoration:none;color:#a8bfd1;font-size:12px;transition:.2s}
+.nav-links a:hover{color:var(--cyan)}
+.lang{background:#0b1c2d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none}
+.hero{min-height:650px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:58px;padding:70px 0 78px}
+.kicker{color:var(--cyan);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(43px,6.6vw,78px);line-height:1.03;letter-spacing:4px;margin:17px 0 13px}
+h1 span{color:var(--cyan);text-shadow:0 0 30px #26bfff66}
+.tagline{font-size:13px;letter-spacing:3px;color:#b1c9dc}
+.lead{max-width:570px;color:#a5bbce;line-height:1.9;margin:25px 0 30px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;
+padding:0 20px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:1.3px;
+border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-3px);border-color:#62e5ff88;box-shadow:0 12px 30px #007dba2b}
+.btn-primary{color:#031421;background:linear-gradient(110deg,#83f2ff,#4baaff);border-color:transparent;box-shadow:0 8px 28px #168cff33}
+.btn-ghost{background:#0a1a2a;color:#d9efff}
+.btn svg{width:17px;height:17px}
+.microcopy{font-size:10px;color:#6e8aa2;letter-spacing:1.1px;margin-top:17px}
+.visual-card{position:relative;min-height:465px;border:1px solid var(--line);border-radius:24px;
+background:linear-gradient(145deg,rgba(13,35,57,.92),rgba(5,15,28,.95));
+box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.visual-card:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+background:#168cff18;filter:blur(55px)}
+.visual-top{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;
+color:#779ab5;font-size:9px;letter-spacing:2px}
+.live{color:var(--mint);display:flex;align-items:center;gap:7px}
+.live:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.reactor{width:min(310px,72vw);aspect-ratio:1;position:relative;display:grid;place-items:center;margin-top:12px}
+.reactor .orbit{position:absolute;inset:3%;border:1px solid #48cfff66;border-radius:50%;
+box-shadow:0 0 25px #168cff28,inset 0 0 25px #168cff16;animation:rotate 18s linear infinite}
+.reactor .orbit:before,.reactor .orbit:after{content:"";position:absolute;inset:8%;border-radius:50%;
+border:2px dashed #52dfff66}
+.reactor .orbit:after{inset:17%;border:1px solid #278fff99;transform:rotateX(68deg)}
+.reactor .orbit.two{inset:14%;border-color:#6cecffaa;border-left-color:transparent;border-right-color:transparent;animation:rotate 10s linear infinite reverse}
+.reactor .orbit.three{inset:24%;border:7px dotted #288cff66;animation:rotate 26s linear infinite}
+.reactor .core{width:42%;height:42%;border-radius:50%;display:grid;place-items:center;position:relative;
+background:radial-gradient(circle at 50% 40%,#1d91c5 0,#0c426e 38%,#07182c 72%);
+border:1px solid #8ceeff;box-shadow:0 0 20px #20bfff,0 0 65px #087eff66,inset 0 0 28px #69eaff55}
+.core:before{content:"";position:absolute;inset:-12%;border-radius:50%;border:2px solid transparent;
+border-top-color:#a6f6ff;border-bottom-color:#2b8fff;filter:drop-shadow(0 0 7px #38dfff);animation:rotate 5s linear infinite}
+.core strong{font-size:22px;letter-spacing:5px;text-shadow:0 0 15px #8df4ff}
+.core small{display:block;text-align:center;color:#a9edff;font-size:8px;letter-spacing:2px;margin-top:4px}
+.visual-caption{text-align:center;color:#8daec5;font-size:9px;letter-spacing:3px;margin-top:8px}
+.visual-status{margin-top:19px;color:var(--mint);font-size:9px;letter-spacing:2px}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.section{padding:75px 0}
+.section-head{text-align:center;margin:0 auto 34px;max-width:650px}
+.section-head h2{font-size:clamp(24px,3vw,34px);letter-spacing:2px;margin:10px 0}
+.section-head p{color:var(--muted);font-size:13px}
+.interface-shell{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#071321;box-shadow:var(--shadow)}
+.windowbar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+border-bottom:1px solid var(--line);color:#9bbbd0;font-size:9px;letter-spacing:2px}
+.window-dots{display:flex;gap:6px}.window-dots i{width:7px;height:7px;border-radius:50%;background:#32617d}
+.window-content{display:grid;grid-template-columns:185px 1fr;min-height:310px}
+.sidebar{padding:20px 12px;border-right:1px solid var(--line);background:#081a2b}
+.side-label{font-size:8px;color:#587c98;letter-spacing:2px;padding:8px}
+.side-item{padding:10px;border-radius:8px;color:#8eabc0;font-size:11px;margin:3px 0}
+.side-item.active{color:#e8faff;background:#12395a;border:1px solid #267eb455}
+.dash{padding:25px}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dash-title{font-size:17px;font-weight:600}
+.pill{font-size:8px;color:var(--mint);border:1px solid #55e8b955;border-radius:20px;padding:6px 9px;letter-spacing:1px}
+.dash-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:22px}
+.dash-box{min-height:95px;padding:17px;border-radius:11px;background:linear-gradient(145deg,#0d2740,#091a2c);border:1px solid var(--line)}
+.dash-box b{display:block;color:var(--cyan);font-size:9px;letter-spacing:1.4px;margin-bottom:12px}
+.dash-box span{color:#a7bfd0;font-size:11px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{padding:23px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#0c2034dd,#071321dd);transition:.22s}
+.feature:hover{transform:translateY(-4px);border-color:#4bcfff88}
+.feature-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;
+background:#0e3450;color:var(--cyan);font-size:19px}
+.feature h3{font-size:12px;letter-spacing:1px;margin:16px 0 7px}
+.feature p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.download-panel{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;
+border:1px solid #3cbbeb55;border-radius:18px;background:radial-gradient(ellipse at 90% 50%,#0b477133,transparent 55%),#091a2b}
+.download-panel h2{margin:0 0 7px;font-size:22px;letter-spacing:1px}
+.download-panel p{margin:0;color:var(--muted);font-size:12px}
+.contact{max-width:720px;margin:auto;text-align:center;padding:35px;border:1px solid var(--line);
+border-radius:18px;background:#091a2bdd}
+.contact p{color:var(--muted);font-size:13px}
+.email{color:var(--cyan);text-decoration:none}
+footer{padding:25px 0 35px;border-top:1px solid var(--line);color:#69859d;font-size:10px;letter-spacing:1px;text-align:center}
+.toast{position:fixed;left:50%;bottom:25px;z-index:50;transform:translate(-50%,20px);opacity:0;
+background:#102b42;border:1px solid #4dcfff77;color:#eafaff;padding:13px 18px;border-radius:12px;
+box-shadow:var(--shadow);font-size:12px;max-width:min(90vw,520px);text-align:center;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:35px;padding-top:55px}.visual-card{min-height:420px}
+.feature-grid{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}}
+@media(max-width:560px){.wrap{width:91%}.brand-name{font-size:13px}.brand-sub{font-size:7px}
+.nav{gap:8px}.lang{max-width:125px;font-size:11px}.hero{padding:48px 0}
+h1{letter-spacing:2px}.visual-card{min-height:365px}.reactor{width:255px}
+.feature-grid{grid-template-columns:1fr}.window-content{grid-template-columns:1fr}.sidebar{display:none}
+.dash{padding:17px}.dash-grid{gap:8px}.dash-box{padding:12px}.download-panel{align-items:flex-start;flex-direction:column}
+.section{padding:55px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top" aria-label="JARVIS NOVA home">
+   <span class="brand-mark">N</span><span><span class="brand-name">NOVA SYSTEMS</span><span class="brand-sub">PERSONAL AI TECHNOLOGY</span></span>
+  </a>
+  <div class="nav-right">
+   <nav class="nav-links" aria-label="Main navigation">
+    <a href="#interface" data-t="navInterface">Interface</a><a href="#features" data-t="navFeatures">Features</a><a href="#support" data-t="navSupport">Support</a>
+   </nav>
+   <select class="lang" id="language" aria-label="Choose language">
+    <option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option>
+    <option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option>
+    <option value="it">🇮🇹 Italiano</option><option value="ar">🇸🇦 العربية</option>
+    <option value="ja">🇯🇵 日本語</option>
+   </select>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+ <section class="wrap hero">
+  <div>
+   <div class="kicker" data-t="eyebrow">Next-generation personal AI</div>
+   <h1>JARVIS <span>NOVA</span></h1>
+   <div class="tagline" data-t="tagline">YOUR PERSONAL AI ASSISTANT</div>
+   <p class="lead" data-t="lead">A futuristic desktop assistant with local AI, voice interaction, web research and a creative workspace — designed to run on your Windows PC.</p>
+   <div class="actions">
+    <a class="btn btn-primary" id="downloadBtn" href="#download" data-t="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>DOWNLOAD JARVIS</a>
+    <a class="btn btn-ghost" href="#interface" data-t="explore">EXPLORE INTERFACE</a>
+   </div>
+   <div class="microcopy" data-t="micro">VERSION 1.1 · WINDOWS · PRIVATE PROJECT</div>
+  </div>
+  <div class="visual-card" aria-label="Animated JARVIS NOVA core">
+   <div class="visual-top"><span>NOVA CORE / 01</span><span class="live" data-t="visualLive">VISUAL PREVIEW</span></div>
+   <div class="reactor" aria-hidden="true">
+    <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+    <div class="core"><div><strong>JARVIS</strong><small>NOVA CORE</small></div></div>
+   </div>
+   <div class="visual-caption">PERSONAL INTELLIGENCE SYSTEM</div>
+   <div class="visual-status" data-t="standby">◉ SYSTEM STANDBY</div>
+  </div>
+ </section>
+
+ <section class="wrap section" id="interface">
+  <div class="section-head"><div class="kicker">NOVA EXPERIENCE</div><h2 data-t="interfaceTitle">INSIDE THE INTERFACE</h2><p data-t="interfaceDesc">A visual preview of the desktop command center.</p></div>
+  <div class="interface-shell">
+   <div class="windowbar"><span>◈ JARVIS NOVA — CONTROL CENTER</span><span class="window-dots"><i></i><i></i><i></i></span></div>
+   <div class="window-content">
+    <aside class="sidebar"><div class="side-label">NAVIGATION</div><div class="side-item active">⌂ &nbsp; Dashboard</div><div class="side-item">◉ &nbsp; AI Assistant</div><div class="side-item">⬡ &nbsp; Agents</div><div class="side-item">☷ &nbsp; Tasks</div><div class="side-item">▤ &nbsp; Memory</div><div class="side-item">⚙ &nbsp; Settings</div></aside>
+    <div class="dash">
+     <div class="dash-top"><div class="dash-title" data-t="welcome">Welcome to your command center.</div><span class="pill">LOCAL PREVIEW</span></div>
+     <div class="dash-grid">
+      <div class="dash-box"><b>◈ &nbsp; AI CORE</b><span data-t="aiCard">Local AI assistant</span></div>
+      <div class="dash-box"><b>⌁ &nbsp; VOICE</b><span data-t="voiceCard">Voice interaction</span></div>
+      <div class="dash-box"><b>⌕ &nbsp; WEB</b><span data-t="webCard">Web research</span></div>
+      <div class="dash-box"><b>▦ &nbsp; 3D WORKSHOP</b><span data-t="threeCard">Creative workspace</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap section" id="features">
+  <div class="section-head"><div class="kicker">CAPABILITIES</div><h2 data-t="featuresTitle">BUILT FOR YOUR WORLD</h2><p data-t="featuresDesc">One desktop hub for your everyday tools.</p></div>
+  <div class="feature-grid">
+   <article class="feature"><div class="feature-icon">✧</div><h3 data-t="f1t">LOCAL AI</h3><p data-t="f1">Use your locally installed AI model on your computer.</p></article>
+   <article class="feature"><div class="feature-icon">◉</div><h3 data-t="f2t">VOICE CONTROL</h3><p data-t="f2">Talk to JARVIS with voice interaction.</p></article>
+   <article class="feature"><div class="feature-icon">⌕</div><h3 data-t="f3t">WEB RESEARCH</h3><p data-t="f3">Search for information and explore the web.</p></article>
+   <article class="feature"><div class="feature-icon">▦</div><h3 data-t="f4t">3D WORKSHOP</h3><p data-t="f4">A creative space for working on 3D projects.</p></article>
+   <article class="feature"><div class="feature-icon">◷</div><h3 data-t="f5t">PC MONITORING</h3><p data-t="f5">See useful information about your computer.</p></article>
+   <article class="feature"><div class="feature-icon">⌘</div><h3 data-t="f6t">DESKTOP TOOLS</h3><p data-t="f6">Quick access to helpful desktop actions.</p></article>
+  </div>
+ </section>
+
+ <section class="wrap section" id="download">
+  <div class="download-panel">
+   <div><h2 data-t="downloadTitle">Ready to launch JARVIS?</h2><p data-t="downloadDesc">Get the Windows application from the project's GitHub Release.</p></div>
+   <a class="btn btn-primary" id="downloadBtnBottom" href="#download" data-t="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>DOWNLOAD JARVIS</a>
+  </div>
+ </section>
+
+ <section class="wrap section" id="support">
+  <div class="contact"><div class="kicker">NOVA SUPPORT</div><h2 data-t="supportTitle">NEED HELP?</h2>
+   <p data-t="supportDesc">Found a problem, have a question or want to share feedback? Send a message to the project owner.</p>
+   <a class="btn btn-ghost" href="mailto:myoussef.kalai@gmail.com?subject=JARVIS%20NOVA%20Support" data-t="contact">CONTACT SUPPORT</a>
+   <p><a class="email" href="mailto:myoussef.kalai@gmail.com">myoussef.kalai@gmail.com</a></p>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">JARVIS NOVA V1.1 · PRIVATE PROJECT · © 2026</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*
+  SETUP:
+  1. Replace YOUR_GITHUB_USERNAME with your GitHub username.
+  2. Replace YOUR_PRIVATE_REPOSITORY with the private repository name.
+  3. Publish a GitHub Release and attach the executable named JARVIS_NOVA.exe.
+  4. A private Release requires the visitor to be signed in to GitHub with repository access.
+*/
+const GITHUB_OWNER = "YOUR_GITHUB_USERNAME";
+const GITHUB_REPO = "YOUR_PRIVATE_REPOSITORY";
+const RELEASE_ASSET = "JARVIS_NOVA.exe";
+const RELEASE_PAGE = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
+const RELEASE_FILE = `${RELEASE_PAGE}/download/${RELEASE_ASSET}`;
+
+const dictionary = {
+en:{
+navInterface:"Interface",navFeatures:"Features",navSupport:"Support",
+eyebrow:"Next-generation personal AI",tagline:"YOUR PERSONAL AI ASSISTANT",
+lead:"A futuristic desktop assistant with local AI, voice interaction, web research and a creative workspace — designed to run on your Windows PC.",
+download:"DOWNLOAD JARVIS",explore:"EXPLORE INTERFACE",micro:"VERSION 1.1 · WINDOWS · PRIVATE PROJECT",
+visualLive:"VISUAL PREVIEW",standby:"◉ SYSTEM STANDBY",
+interfaceTitle:"INSIDE THE INTERFACE",interfaceDesc:"A visual preview of the desktop command center.",
+welcome:"Welcome to your command center.",aiCard:"Local AI assistant",voiceCard:"Voice interaction",webCard:"Web research",threeCard:"Creative workspace",
+featuresTitle:"BUILT FOR YOUR WORLD",featuresDesc:"One desktop hub for your everyday tools.",
+f1t:"LOCAL AI",f1:"Use your locally installed AI model on your computer.",f2t:"VOICE CONTROL",f2:"Talk to JARVIS with voice interaction.",
+f3t:"WEB RESEARCH",f3:"Search for information and explore the web.",f4t:"3D WORKSHOP",f4:"A creative space for working on 3D projects.",
+f5t:"PC MONITORING",f5:"See useful information about your computer.",f6t:"DESKTOP TOOLS",f6:"Quick access to helpful desktop actions.",
+downloadTitle:"Ready to launch JARVIS?",downloadDesc:"Get the Windows application from the project's GitHub Release.",
+supportTitle:"NEED HELP?",supportDesc:"Found a problem, have a question or want to share feedback? Send a message to the project owner.",contact:"CONTACT SUPPORT",
+missing:"The download link is not configured yet. Add your GitHub username and repository name in this file.",opening:"Opening the private GitHub Release. Sign in to GitHub if asked."
+},
+fr:{
+navInterface:"Interface",navFeatures:"Fonctionnalités",navSupport:"Assistance",
+eyebrow:"L'intelligence artificielle nouvelle génération",tagline:"VOTRE ASSISTANT IA PERSONNEL",
+lead:"Un assistant de bureau futuriste avec IA locale, commandes vocales, recherche web et espace créatif — conçu pour fonctionner sur votre PC Windows.",
+download:"TÉLÉCHARGER JARVIS",explore:"DÉCOUVRIR L'INTERFACE",micro:"VERSION 1.1 · WINDOWS · PROJET PRIVÉ",
+visualLive:"APERÇU VISUEL",standby:"◉ SYSTÈME EN VEILLE",
+interfaceTitle:"DANS L'INTERFACE",interfaceDesc:"Un aperçu visuel du centre de contrôle sur ordinateur.",
+welcome:"Bienvenue dans votre centre de contrôle.",aiCard:"Assistant IA local",voiceCard:"Commandes vocales",webCard:"Recherche web",threeCard:"Espace créatif",
+featuresTitle:"CONÇU POUR VOTRE UNIVERS",featuresDesc:"Un espace central pour vos outils du quotidien.",
+f1t:"IA LOCALE",f1:"Utilisez le modèle IA installé localement sur votre ordinateur.",f2t:"COMMANDES VOCALES",f2:"Discutez avec JARVIS grâce à la voix.",
+f3t:"RECHERCHE WEB",f3:"Recherchez des informations sur Internet.",f4t:"ATELIER 3D",f4:"Un espace créatif pour vos projets 3D.",
+f5t:"SURVEILLANCE PC",f5:"Consultez des informations utiles sur votre ordinateur.",f6t:"OUTILS DE BUREAU",f6:"Accédez rapidement à des actions utiles.",
+downloadTitle:"Prêt à lancer JARVIS ?",downloadDesc:"Téléchargez l'application Windows depuis la Release GitHub du projet.",
+supportTitle:"BESOIN D'AIDE ?",supportDesc:"Un problème, une question ou une suggestion ? Envoyez un message au propriétaire du projet.",contact:"CONTACTER LE SUPPORT",
+missing:"Le lien de téléchargement n'est pas encore configuré. Ajoutez votre identifiant GitHub et le nom du dépôt dans ce fichier.",opening:"Ouverture de la Release GitHub privée. Connectez-vous à GitHub si nécessaire."
+},
+es:{
+navInterface:"Interfaz",navFeatures:"Funciones",navSupport:"Ayuda",eyebrow:"IA personal de nueva generación",tagline:"TU ASISTENTE PERSONAL DE IA",
+lead:"Un asistente de escritorio futurista con IA local, voz, búsqueda web y un espacio creativo para tu PC con Windows.",
+download:"DESCARGAR JARVIS",explore:"EXPLORAR INTERFAZ",micro:"VERSIÓN 1.1 · WINDOWS · PROYECTO PRIVADO",visualLive:"VISTA PREVIA",standby:"◉ SISTEMA EN ESPERA",
+interfaceTitle:"DENTRO DE LA INTERFAZ",interfaceDesc:"Una vista previa del centro de control.",welcome:"Bienvenido a tu centro de control.",aiCard:"Asistente IA local",voiceCard:"Interacción por voz",webCard:"Búsqueda web",threeCard:"Espacio creativo",
+featuresTitle:"DISEÑADO PARA TU MUNDO",featuresDesc:"Un centro para tus herramientas diarias.",f1t:"IA LOCAL",f1:"Usa tu modelo de IA instalado localmente.",f2t:"CONTROL POR VOZ",f2:"Habla con JARVIS mediante la voz.",f3t:"BÚSQUEDA WEB",f3:"Busca información en Internet.",f4t:"TALLER 3D",f4:"Un espacio creativo para proyectos 3D.",f5t:"MONITOREO DEL PC",f5:"Consulta información de tu ordenador.",f6t:"HERRAMIENTAS",f6:"Acceso rápido a acciones útiles.",
+downloadTitle:"¿Listo para iniciar JARVIS?",downloadDesc:"Descarga la aplicación para Windows desde GitHub.",supportTitle:"¿NECESITAS AYUDA?",supportDesc:"¿Tienes una pregunta o encontraste un problema? Contacta con el propietario del proyecto.",contact:"CONTACTAR CON SOPORTE",
+missing:"El enlace de descarga aún no está configurado. Añade tu usuario y repositorio de GitHub.",opening:"Abriendo la versión privada de GitHub. Inicia sesión si se solicita."
+},
+de:{
+navInterface:"Oberfläche",navFeatures:"Funktionen",navSupport:"Hilfe",eyebrow:"Persönliche KI der nächsten Generation",tagline:"DEIN PERSÖNLICHER KI-ASSISTENT",
+lead:"Ein futuristischer Desktop-Assistent mit lokaler KI, Sprachsteuerung, Websuche und kreativem Arbeitsbereich für Windows.",
+download:"JARVIS HERUNTERLADEN",explore:"OBERFLÄCHE ENTDECKEN",micro:"VERSION 1.1 · WINDOWS · PRIVATES PROJEKT",visualLive:"VISUELLE VORSCHAU",standby:"◉ SYSTEM BEREIT",
+interfaceTitle:"DIE OBERFLÄCHE",interfaceDesc:"Eine Vorschau der persönlichen Steuerzentrale.",welcome:"Willkommen in deiner Steuerzentrale.",aiCard:"Lokaler KI-Assistent",voiceCard:"Sprachsteuerung",webCard:"Websuche",threeCard:"Kreativbereich",
+featuresTitle:"FÜR DEINE WELT ENTWICKELT",featuresDesc:"Ein zentraler Ort für deine täglichen Werkzeuge.",f1t:"LOKALE KI",f1:"Verwende dein lokal installiertes KI-Modell.",f2t:"SPRACHSTEUERUNG",f2:"Sprich mit JARVIS über deine Stimme.",f3t:"WEBRECHERCHE",f3:"Suche Informationen im Internet.",f4t:"3D-WERKSTATT",f4:"Ein kreativer Raum für 3D-Projekte.",f5t:"PC-MONITORING",f5:"Sieh wichtige Informationen über deinen PC.",f6t:"DESKTOP-WERKZEUGE",f6:"Schneller Zugriff auf nützliche Funktionen.",
+downloadTitle:"Bereit, JARVIS zu starten?",downloadDesc:"Lade die Windows-App über die GitHub-Release herunter.",supportTitle:"BRAUCHST DU HILFE?",supportDesc:"Fragen oder Probleme? Kontaktiere den Projektinhaber.",contact:"SUPPORT KONTAKTIEREN",
+missing:"Der Download-Link ist noch nicht eingerichtet. Trage deinen GitHub-Benutzernamen und Repository-Namen ein.",opening:"Die private GitHub-Release wird geöffnet. Melde dich bei Bedarf an."
+},
+it:{
+navInterface:"Interfaccia",navFeatures:"Funzioni",navSupport:"Supporto",eyebrow:"IA personale di nuova generazione",tagline:"IL TUO ASSISTENTE IA PERSONALE",
+lead:"Un assistente desktop futuristico con IA locale, voce, ricerca web e spazio creativo per Windows.",
+download:"SCARICA JARVIS",explore:"ESPLORA L'INTERFACCIA",micro:"VERSIONE 1.1 · WINDOWS · PROGETTO PRIVATO",visualLive:"ANTEPRIMA VISIVA",standby:"◉ SISTEMA IN ATTESA",
+interfaceTitle:"DENTRO L'INTERFACCIA",interfaceDesc:"Un'anteprima del centro di controllo.",welcome:"Benvenuto nel tuo centro di controllo.",aiCard:"Assistente IA locale",voiceCard:"Interazione vocale",webCard:"Ricerca web",threeCard:"Spazio creativo",
+featuresTitle:"PROGETTATO PER IL TUO MONDO",featuresDesc:"Un unico spazio per gli strumenti quotidiani.",f1t:"IA LOCALE",f1:"Usa il modello IA installato sul tuo computer.",f2t:"CONTROLLO VOCALE",f2:"Parla con JARVIS usando la voce.",f3t:"RICERCA WEB",f3:"Cerca informazioni su Internet.",f4t:"LABORATORIO 3D",f4:"Uno spazio creativo per progetti 3D.",f5t:"MONITORAGGIO PC",f5:"Consulta le informazioni del computer.",f6t:"STRUMENTI DESKTOP",f6:"Accesso rapido alle funzioni utili.",
+downloadTitle:"Pronto ad avviare JARVIS?",downloadDesc:"Scarica l'app Windows dalla Release GitHub del progetto.",supportTitle:"HAI BISOGNO DI AIUTO?",supportDesc:"Hai domande o hai trovato un problema? Contatta il proprietario del progetto.",contact:"CONTATTA IL SUPPORTO",
+missing:"Il link per il download non è ancora configurato. Inserisci il nome utente GitHub e il nome del repository.",opening:"Apertura della Release GitHub privata. Accedi a GitHub se richiesto."
+},
+ar:{
+navInterface:"الواجهة",navFeatures:"الميزات",navSupport:"الدعم",eyebrow:"ذكاء اصطناعي شخصي من الجيل الجديد",tagline:"مساعدك الشخصي الذكي",
+lead:"مساعد سطح مكتب متطور مع ذكاء اصطناعي محلي وتفاعل صوتي وبحث عبر الإنترنت ومساحة إبداعية لنظام ويندوز.",
+download:"تحميل JARVIS",explore:"استكشاف الواجهة",micro:"الإصدار 1.1 · ويندوز · مشروع خاص",visualLive:"معاينة مرئية",standby:"◉ النظام في وضع الاستعداد",
+interfaceTitle:"داخل الواجهة",interfaceDesc:"معاينة لمركز التحكم الشخصي.",welcome:"مرحباً بك في مركز التحكم.",aiCard:"مساعد ذكاء اصطناعي محلي",voiceCard:"التفاعل الصوتي",webCard:"البحث عبر الإنترنت",threeCard:"مساحة إبداعية",
+featuresTitle:"مصمم لعالمك",featuresDesc:"مكان واحد لأدواتك اليومية.",f1t:"ذكاء اصطناعي محلي",f1:"استخدم نموذج الذكاء الاصطناعي المثبت على جهازك.",f2t:"التحكم الصوتي",f2:"تحدث مع JARVIS باستخدام صوتك.",f3t:"البحث عبر الإنترنت",f3:"ابحث عن المعلومات على الإنترنت.",f4t:"ورشة ثلاثية الأبعاد",f4:"مساحة إبداعية لمشاريع ثلاثية الأبعاد.",f5t:"مراقبة الكمبيوتر",f5:"اطلع على معلومات جهاز الكمبيوتر.",f6t:"أدوات سطح المكتب",f6:"وصول سريع إلى الأدوات المفيدة.",
+downloadTitle:"هل أنت مستعد لتشغيل JARVIS؟",downloadDesc:"حمّل تطبيق ويندوز من إصدار GitHub الخاص بالمشروع.",supportTitle:"هل تحتاج إلى مساعدة؟",supportDesc:"هل لديك سؤال أو مشكلة؟ تواصل مع مالك المشروع.",contact:"اتصل بالدعم",
+missing:"رابط التحميل غير مضبوط بعد. أضف اسم مستخدم GitHub واسم المستودع في هذا الملف.",opening:"يتم فتح إصدار GitHub الخاص. سجّل الدخول إذا طُلب منك ذلك."
+},
+ja:{
+navInterface:"インターフェース",navFeatures:"機能",navSupport:"サポート",eyebrow:"次世代パーソナルAI",tagline:"あなた専用のAIアシスタント",
+lead:"ローカルAI、音声操作、ウェブ検索、クリエイティブな作業スペースを備えたWindows向けデスクトップアシスタント。",
+download:"JARVISをダウンロード",explore:"インターフェースを見る",micro:"バージョン1.1 · WINDOWS · プライベートプロジェクト",visualLive:"ビジュアルプレビュー",standby:"◉ システム待機中",
+interfaceTitle:"インターフェース",interfaceDesc:"パーソナルコントロールセンターのプレビュー。",welcome:"コントロールセンターへようこそ。",aiCard:"ローカルAIアシスタント",voiceCard:"音声操作",webCard:"ウェブ検索",threeCard:"クリエイティブ空間",
+featuresTitle:"あなたのために設計",featuresDesc:"日常のツールをひとつの場所に。",f1t:"ローカルAI",f1:"PCにインストールされたAIモデルを使用します。",f2t:"音声操作",f2:"声でJARVISと対話できます。",f3t:"ウェブ検索",f3:"インターネットで情報を検索します。",f4t:"3Dワークショップ",f4:"3Dプロジェクトのための創作空間。",f5t:"PCモニター",f5:"コンピューターの情報を確認します。",f6t:"デスクトップツール",f6:"便利な機能にすばやくアクセス。",
+downloadTitle:"JARVISを起動しますか？",downloadDesc:"プロジェクトのGitHub ReleaseからWindowsアプリを取得します。",supportTitle:"サポートが必要ですか？",supportDesc:"質問や問題があれば、プロジェクト所有者にご連絡ください。",contact:"サポートに連絡",
+missing:"ダウンロードリンクは未設定です。このファイルにGitHubユーザー名とリポジトリ名を入力してください。",opening:"プライベートGitHub Releaseを開きます。必要に応じてサインインしてください。"
+}
+};
+
+const languageSelect=document.getElementById("language");
+const toast=document.getElementById("toast");
+let toastTimer;
+function notify(message){
+  toast.textContent=message;toast.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),4200);
+}
+function setLanguage(code){
+  const words=dictionary[code]||dictionary.en;
+  document.documentElement.lang=code;
+  document.documentElement.dir=code==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    const key=el.dataset.t;if(words[key])el.textContent=words[key];
+  });
+}
+languageSelect.addEventListener("change",()=>setLanguage(languageSelect.value));
+setLanguage("en");
+
+function handleDownload(event){
+  event.preventDefault();
+  const configured=!GITHUB_OWNER.startsWith("YOUR_")&&!GITHUB_REPO.startsWith("YOUR_");
+  if(!configured){
+    notify((dictionary[languageSelect.value]||dictionary.en).missing);
+    return;
+  }
+  notify((dictionary[languageSelect.value]||dictionary.en).opening);
+  window.location.href=RELEASE_FILE;
+}
+document.getElementById("downloadBtn").addEventListener("click",handleDownload);
+document.getElementById("downloadBtnBottom").addEventListener("click",handleDownload);
+</script>
+</body>
+</html>
